@@ -35,20 +35,20 @@ url,username,password,comment,tags
 
 ## **How to Run**
 
-1. Save the script as report\_generator.py.  
+1. Save the script as create_account_reports.py.  
 2. Open your terminal or command prompt.  
 3. Run the script, passing the path to your input CSV as the only argument:
 
-python report\_generator.py path/to/your/input.csv
+python create_account_reports.py path/to/your/input.csv
 
 **Example:**
 
-python report\_generator.py my\_accounts.csv
+python create_account_reports.py my\_accounts.csv
 
 ## **Output**
 
 The script will process the URLs (this may take a moment) and then generate three new files in the same directory, named after your input file:
 
-* my\_accounts\_report.csv  
-* my\_accounts\_report.txt  
-* my\_accounts\_report.pptx
+* my_accounts_report.csv  
+* my_accounts_report.txt  
+* my_accounts_report.pptx
