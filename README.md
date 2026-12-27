@@ -1,54 +1,41 @@
-# **Account Report Generator**
+# Password-Export-Generator v2 (TypeScript)
 
-This script converts a simple CSV file of account credentials into three formatted reports: .csv, .txt, and .pptx. It automatically fetches each website's title from its URL to create a clean, alphabetized list.
+A fast **TypeScript / Node.js** CLI that converts exported credential CSV files (`url, username, password, comment, tags`) into sorted **CSV**, aligned **TXT**, and **paginated 16:9 dark-themed PPTX** reports (`pptxgenjs`).
 
-## **⚠️ CRITICAL SECURITY WARNING**
+> **Security Warning:** Output files are unencrypted unless `--redact` is passed. Prefer a dedicated password manager and securely delete plain-text exports once finished.
 
-This script generates **UNENCRYPTED, PLAIN-TEXT** files containing your passwords. This is extremely insecure.
+> The original Python script is preserved in [`legacy/create_account_reports.py`](legacy/create_account_reports.py).
 
-* It is intended for quick, temporary organization, not for secure storage.  
-* **Always use a dedicated password manager.**  
-* Delete the output files immediately after use.
+## What Changed in v2
 
-## **Requirements**
+- Concurrent HTML `<title>` fetching with timeouts, HTML entity decoding, and **SSRF protection** (blocks non-HTTP schemes, `localhost`, private/RFC1918, and link-local IPs).
+- **Paginated PPTX output** (10 rows per slide on dark slate 16:9 slides — fixes legacy single-slide overflow).
+- **`--offline`** mode (skip network lookups and derive clean display names from hostnames).
+- **`--redact`** mode (mask passwords for safe previews/sharing).
+- **`--concurrency`** and **`--out-dir`** options.
+- Strict TypeScript + Vitest test suite + GitHub Actions CI.
 
-You must have Python 3 and the following libraries installed:
+## Setup & Usage
 
-pip install requests beautifulsoup4 tldextract python-pptx
+```bash
+npm install
+npm run build
 
-## **Input CSV Format**
+# Offline redacted preview
+node dist/cli.js accounts.csv --offline --redact --out-dir ./reports
 
-Your input CSV (e.g., my\_accounts.csv) **must** contain the following columns:
+# Full report with concurrent title lookups
+node dist/cli.js accounts.csv --concurrency 6
+```
 
-* url  
-* username  
-* password  
-* comment  
-* tags
+## Development
 
-**Example (my\_accounts.csv):**
+```bash
+npm run typecheck
+npm run build
+npm test
+```
 
-url,username,password,comment,tags  
-\[https://google.com\](https://google.com),user@gmail.com,pass123,Main account,work  
-\[https://github.com/my-user,my-user,gh\_token\_abc,Code,dev\](https://github.com/my-user,my-user,gh\_token\_abc,Code,dev)  
-\[https://some-other-site.net/login.php,another,more\_pass,Old,media\](https://some-other-site.net/login.php,another,more\_pass,Old,media)
+## License
 
-## **How to Run**
-
-1. Save the script as create_account_reports.py.  
-2. Open your terminal or command prompt.  
-3. Run the script, passing the path to your input CSV as the only argument:
-
-python create_account_reports.py path/to/your/input.csv
-
-**Example:**
-
-python create_account_reports.py my\_accounts.csv
-
-## **Output**
-
-The script will process the URLs (this may take a moment) and then generate three new files in the same directory, named after your input file:
-
-* my_accounts_report.csv  
-* my_accounts_report.txt  
-* my_accounts_report.pptx
+MIT
