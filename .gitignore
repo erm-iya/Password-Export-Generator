@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.log
+*_report.csv
+*_report.txt
+*_report.pptx
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
